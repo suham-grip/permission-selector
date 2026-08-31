@@ -1,27 +1,13 @@
 import { HELP_TEXTS as DEFAULT_HELP_TEXTS } from '../data/helpTexts.js'
 import { getActiveShortcuts } from './activeDataset.js'
 
-// PermNode 트리에서 DFS로 leaf(nodes 없거나 빈 배열) 노드만 추출
-function flatPermissions(nodes) {
-  const result = []
-  for (const node of nodes) {
-    if (!node.nodes || node.nodes.length === 0) {
-      result.push(node)
-    } else {
-      result.push(...flatPermissions(node.nodes))
-    }
-  }
-  return result
-}
-
 export function parseMenus(raw, { helpTexts = DEFAULT_HELP_TEXTS } = {}) {
   const data = typeof raw === 'string' ? JSON.parse(raw) : raw
   const HELP_TEXTS = helpTexts
   const SHORTCUTS = getActiveShortcuts()
 
-  const leaves = flatPermissions(data.permissions ?? [])
   const permMap = {}
-  for (const node of leaves) {
+  for (const node of data.permissions ?? []) {
     permMap[node.code] = {
       // helpTexts.js(permissionNames) 우선 — 재수집으로 menus.json이 통째로 갈아끼워져도
       // 편집기에서 바꾼 권한 이름은 유지된다.

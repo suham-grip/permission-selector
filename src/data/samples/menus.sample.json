@@ -53,121 +53,67 @@
     { "nodeId": "m_finance_invoice", "title": "세금계산서 관리", "parentId": "m_finance", "restricted": false, "scopeRefs": ["p_invoice_view", "p_invoice_issue"] }
   ],
   "permissions": [
-    { "code": "p_group_mouse", "nodes": [
-      { "code": "p_mouse_view", "label": "마우스 스펙 조회", "nodes": [] },
-      { "code": "p_mouse_edit", "label": "마우스 스펙 수정", "nodes": [] },
-      { "code": "p_mouse_switch_approve", "label": "마우스 스위치 사양 변경 승인", "approvalNeeded": true, "nodes": [] },
-      { "code": "p_mouse_sensor_edit", "label": "마우스 센서([[LOD]]/[[DPI]]/[[폴링레이트]]) 스펙 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_mouse_fw", "nodes": [
-      { "code": "p_mouse_fw_view", "label": "마우스 펌웨어 조회", "nodes": [] },
-      { "code": "p_mouse_fw_download", "label": "마우스 펌웨어 다운로드", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_packaging", "nodes": [
-      { "code": "p_packaging_view", "label": "패키징 사양 조회", "nodes": [] },
-      { "code": "p_packaging_edit", "label": "패키징 사양 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_kb", "nodes": [
-      { "code": "p_kb_view", "label": "키보드 스펙 조회", "nodes": [] },
-      { "code": "p_kb_edit", "label": "키보드 스펙 수정", "nodes": [] },
-      { "code": "p_kb_rt_config", "label": "키보드 [[래피드 트리거]] [[액추에이션 포인트]] 설정", "approvalNeeded": true, "nodes": [] },
-      { "code": "p_kb_hotswap_edit", "label": "키보드 [[핫스왑]] 기판 정보 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_kb_fw", "nodes": [
-      { "code": "p_kb_fw_view", "label": "키보드 펌웨어 조회", "nodes": [] },
-      { "code": "p_kb_fw_download", "label": "키보드 펌웨어 다운로드", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_keycap", "nodes": [
-      { "code": "p_keycap_view", "label": "키캡 세트 조회", "nodes": [] },
-      { "code": "p_keycap_edit", "label": "키캡 세트 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_headset", "nodes": [
-      { "code": "p_headset_view", "label": "헤드셋 스펙 조회", "nodes": [] },
-      { "code": "p_headset_edit", "label": "헤드셋 스펙 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_headset_fw", "nodes": [
-      { "code": "p_headset_fw_view", "label": "헤드셋 펌웨어 조회", "nodes": [] },
-      { "code": "p_headset_fw_download", "label": "헤드셋 펌웨어 다운로드", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_webcam", "nodes": [
-      { "code": "p_webcam_view", "label": "웹캠 스펙 조회", "nodes": [] },
-      { "code": "p_webcam_edit", "label": "웹캠 스펙 수정", "nodes": [] },
-      { "code": "p_webcam_focus_calibrate", "label": "웹캠 오토포커스 보정값 변경", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_webcam_fw", "nodes": [
-      { "code": "p_webcam_fw_view", "label": "웹캠 펌웨어 조회", "nodes": [] },
-      { "code": "p_webcam_fw_download", "label": "웹캠 펌웨어 다운로드", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_chair", "nodes": [
-      { "code": "p_chair_view", "label": "게이밍 체어 스펙 조회", "nodes": [] },
-      { "code": "p_chair_edit", "label": "게이밍 체어 스펙 수정", "nodes": [] },
-      { "code": "p_chair_recline_config", "label": "체어 [[리클라이닝]] 최대 각도 설정", "nodes": [] }
-    ]},
-    { "code": "p_group_inventory", "nodes": [
-      { "code": "p_inventory_view", "label": "재고 조회", "nodes": [] },
-      { "code": "p_inventory_edit", "label": "재고 수정", "nodes": [] }
-    ]},
-    { "code": "p_group_review", "nodes": [
-      { "code": "p_review_view", "label": "리뷰 조회", "nodes": [] },
-      { "code": "p_review_delete", "label": "리뷰 삭제", "nodes": [] }
-    ]},
-    { "code": "p_group_rma", "nodes": [
-      { "code": "p_rma_view", "label": "RMA 접수 조회", "nodes": [] },
-      { "code": "p_rma_process", "label": "RMA 처리 상태 변경", "nodes": [] },
-      { "code": "p_rma_customer_info", "label": "[[RMA]] 신청자 개인정보 조회", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_inquiry", "nodes": [
-      { "code": "p_inquiry_view", "label": "문의 조회", "nodes": [] },
-      { "code": "p_inquiry_reply", "label": "문의 답변", "nodes": [] }
-    ]},
-    { "code": "p_group_notice", "nodes": [
-      { "code": "p_notice_edit", "label": "긴급 공지 등록/수정", "nodes": [] }
-    ]},
-    { "code": "p_group_admin", "nodes": [
-      { "code": "p_admin_view", "label": "관리자 계정 조회", "nodes": [] },
-      { "code": "p_admin_edit", "label": "관리자 계정 수정", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_admin_log", "nodes": [
-      { "code": "p_admin_log_view", "label": "관리자 접속 로그(개인정보 포함) 조회", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_role", "nodes": [
-      { "code": "p_role_view", "label": "권한 그룹 목록 조회", "nodes": [] },
-      { "code": "p_role_edit", "label": "권한 그룹 목록 수정", "nodes": [] },
-      { "code": "p_role_matrix_view", "label": "권한 매트릭스 조회", "nodes": [] },
-      { "code": "p_role_matrix_edit", "label": "권한 매트릭스 수정", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_order", "nodes": [
-      { "code": "p_order_view", "label": "주문 조회", "nodes": [] },
-      { "code": "p_order_cancel", "label": "주문 취소/환불 처리", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_shipping", "nodes": [
-      { "code": "p_shipping_view", "label": "배송 조회", "nodes": [] },
-      { "code": "p_shipping_addr_edit", "label": "배송지(개인정보) 수정", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_return", "nodes": [
-      { "code": "p_return_view", "label": "반품 요청 조회", "nodes": [] },
-      { "code": "p_return_process", "label": "반품 접수 처리", "nodes": [] },
-      { "code": "p_return_refund", "label": "반품 환불 처리", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_event", "nodes": [
-      { "code": "p_event_view", "label": "이벤트 조회", "nodes": [] },
-      { "code": "p_event_edit", "label": "이벤트 수정", "nodes": [] },
-      { "code": "p_event_publish", "label": "이벤트 게시(전체 노출) 승인", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_promotion", "nodes": [
-      { "code": "p_promotion_view", "label": "프로모션 조회", "nodes": [] },
-      { "code": "p_promotion_discount_edit", "label": "프로모션 할인율 수정", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_settlement", "nodes": [
-      { "code": "p_settlement_view", "label": "판매 정산 내역 조회", "nodes": [] },
-      { "code": "p_settlement_process", "label": "판매 정산 처리", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_invoice", "nodes": [
-      { "code": "p_invoice_view", "label": "세금계산서 조회", "nodes": [] },
-      { "code": "p_invoice_issue", "label": "세금계산서 발행", "approvalNeeded": true, "nodes": [] }
-    ]},
-    { "code": "p_group_misc", "nodes": [
-      { "code": "p_orphan_beta", "label": "베타 기능 조회", "nodes": [] }
-    ]}
+    {"code":"p_mouse_view","label":"마우스 스펙 조회"},
+    {"code":"p_mouse_edit","label":"마우스 스펙 수정"},
+    {"code":"p_mouse_switch_approve","label":"마우스 스위치 사양 변경 승인","approvalNeeded":true},
+    {"code":"p_mouse_sensor_edit","label":"마우스 센서([[LOD]]/[[DPI]]/[[폴링레이트]]) 스펙 수정"},
+    {"code":"p_mouse_fw_view","label":"마우스 펌웨어 조회"},
+    {"code":"p_mouse_fw_download","label":"마우스 펌웨어 다운로드","approvalNeeded":true},
+    {"code":"p_packaging_view","label":"패키징 사양 조회"},
+    {"code":"p_packaging_edit","label":"패키징 사양 수정"},
+    {"code":"p_kb_view","label":"키보드 스펙 조회"},
+    {"code":"p_kb_edit","label":"키보드 스펙 수정"},
+    {"code":"p_kb_rt_config","label":"키보드 [[래피드 트리거]] [[액추에이션 포인트]] 설정","approvalNeeded":true},
+    {"code":"p_kb_hotswap_edit","label":"키보드 [[핫스왑]] 기판 정보 수정"},
+    {"code":"p_kb_fw_view","label":"키보드 펌웨어 조회"},
+    {"code":"p_kb_fw_download","label":"키보드 펌웨어 다운로드","approvalNeeded":true},
+    {"code":"p_keycap_view","label":"키캡 세트 조회"},
+    {"code":"p_keycap_edit","label":"키캡 세트 수정"},
+    {"code":"p_headset_view","label":"헤드셋 스펙 조회"},
+    {"code":"p_headset_edit","label":"헤드셋 스펙 수정"},
+    {"code":"p_headset_fw_view","label":"헤드셋 펌웨어 조회"},
+    {"code":"p_headset_fw_download","label":"헤드셋 펌웨어 다운로드","approvalNeeded":true},
+    {"code":"p_webcam_view","label":"웹캠 스펙 조회"},
+    {"code":"p_webcam_edit","label":"웹캠 스펙 수정"},
+    {"code":"p_webcam_focus_calibrate","label":"웹캠 오토포커스 보정값 변경","approvalNeeded":true},
+    {"code":"p_webcam_fw_view","label":"웹캠 펌웨어 조회"},
+    {"code":"p_webcam_fw_download","label":"웹캠 펌웨어 다운로드","approvalNeeded":true},
+    {"code":"p_chair_view","label":"게이밍 체어 스펙 조회"},
+    {"code":"p_chair_edit","label":"게이밍 체어 스펙 수정"},
+    {"code":"p_chair_recline_config","label":"체어 [[리클라이닝]] 최대 각도 설정"},
+    {"code":"p_inventory_view","label":"재고 조회"},
+    {"code":"p_inventory_edit","label":"재고 수정"},
+    {"code":"p_review_view","label":"리뷰 조회"},
+    {"code":"p_review_delete","label":"리뷰 삭제"},
+    {"code":"p_rma_view","label":"RMA 접수 조회"},
+    {"code":"p_rma_process","label":"RMA 처리 상태 변경"},
+    {"code":"p_rma_customer_info","label":"[[RMA]] 신청자 개인정보 조회","approvalNeeded":true},
+    {"code":"p_inquiry_view","label":"문의 조회"},
+    {"code":"p_inquiry_reply","label":"문의 답변"},
+    {"code":"p_notice_edit","label":"긴급 공지 등록/수정"},
+    {"code":"p_admin_view","label":"관리자 계정 조회"},
+    {"code":"p_admin_edit","label":"관리자 계정 수정","approvalNeeded":true},
+    {"code":"p_admin_log_view","label":"관리자 접속 로그(개인정보 포함) 조회","approvalNeeded":true},
+    {"code":"p_role_view","label":"권한 그룹 목록 조회"},
+    {"code":"p_role_edit","label":"권한 그룹 목록 수정"},
+    {"code":"p_role_matrix_view","label":"권한 매트릭스 조회"},
+    {"code":"p_role_matrix_edit","label":"권한 매트릭스 수정","approvalNeeded":true},
+    {"code":"p_order_view","label":"주문 조회"},
+    {"code":"p_order_cancel","label":"주문 취소/환불 처리","approvalNeeded":true},
+    {"code":"p_shipping_view","label":"배송 조회"},
+    {"code":"p_shipping_addr_edit","label":"배송지(개인정보) 수정","approvalNeeded":true},
+    {"code":"p_return_view","label":"반품 요청 조회"},
+    {"code":"p_return_process","label":"반품 접수 처리"},
+    {"code":"p_return_refund","label":"반품 환불 처리","approvalNeeded":true},
+    {"code":"p_event_view","label":"이벤트 조회"},
+    {"code":"p_event_edit","label":"이벤트 수정"},
+    {"code":"p_event_publish","label":"이벤트 게시(전체 노출) 승인","approvalNeeded":true},
+    {"code":"p_promotion_view","label":"프로모션 조회"},
+    {"code":"p_promotion_discount_edit","label":"프로모션 할인율 수정","approvalNeeded":true},
+    {"code":"p_settlement_view","label":"판매 정산 내역 조회"},
+    {"code":"p_settlement_process","label":"판매 정산 처리","approvalNeeded":true},
+    {"code":"p_invoice_view","label":"세금계산서 조회"},
+    {"code":"p_invoice_issue","label":"세금계산서 발행","approvalNeeded":true},
+    {"code":"p_orphan_beta","label":"베타 기능 조회"}
   ]
 }

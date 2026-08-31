@@ -3,7 +3,7 @@ import { memo } from "preact/compat";
 import { HELP_TEXTS } from "./data/helpTexts.js";
 import { SHORTCUTS } from "./data/shortcuts.js";
 import { getDescendantIds, buildTree } from "./lib/tree.js";
-import { HiddenBadge, flatPermissions, MultiSelect } from "./lib/editShared.jsx";
+import { HiddenBadge, MultiSelect } from "./lib/editShared.jsx";
 import { ChevronIcon, PlusIcon, TrashIcon, GripIcon } from "./components/icons.jsx";
 import MentionField from "./components/MentionField.jsx";
 import { stripGlossaryMarkers } from "./lib/glossary.jsx";
@@ -157,32 +157,12 @@ const MenuTreeRow = memo(function MenuTreeRow({
   );
 }, menuRowPropsEqual);
 
-// 리프는 nodes가 비어있는 노드(flatPermissions와 동일 기준) — 실데이터에는 그룹
-// 노드도 label(placeholder)을 갖는 경우가 있어 "label" 존재 여부로는 구분할 수 없다.
-function isGroupNode(node) {
-  return (node.nodes?.length ?? 0) > 0;
-}
-
 function updateLeafByCode(nodes, code, patch) {
-  return nodes.map(node => {
-    if (!isGroupNode(node)) return node.code === code ? { ...node, ...patch } : node;
-    return { ...node, nodes: updateLeafByCode(node.nodes ?? [], code, patch) };
-  });
+  return nodes.map(node => (node.code === code ? { ...node, ...patch } : node));
 }
 
 function removeLeafByCode(nodes, code) {
-  const result = [];
-  for (const node of nodes) {
-    if (node.code === code && !isGroupNode(node)) continue;
-    if (isGroupNode(node)) {
-      const filteredChildren = removeLeafByCode(node.nodes ?? [], code);
-      if (filteredChildren.length === 0) continue; // 빈 그룹은 제거
-      result.push({ ...node, nodes: filteredChildren });
-    } else {
-      result.push(node);
-    }
-  }
-  return result;
+  return nodes.filter(node => node.code !== code);
 }
 
 function checkMenuExternalRefs(nodeId) {
@@ -252,7 +232,7 @@ export default function EditMenuTreeTab({
     () => (draggedId ? new Set(getDescendantIds(draftMenus, draggedId)) : new Set()),
     [draggedId, draftMenus],
   );
-  const allLeaves = useMemo(() => flatPermissions(draftPerms), [draftPerms]);
+  const allLeaves = draftPerms;
   const allCodes = useMemo(() => new Set(allLeaves.map(l => l.code)), [allLeaves]);
 
   const permItems = useMemo(
@@ -362,7 +342,7 @@ export default function EditMenuTreeTab({
       alert("이미 사용 중인 권한 코드입니다.");
       return;
     }
-    setDraftPerms(prev => [...prev, { code, label, nodes: [] }]);
+    setDraftPerms(prev => [...prev, { code, label }]);
     markDirty();
     selectPerm(code);
     setAddingPerm(false);

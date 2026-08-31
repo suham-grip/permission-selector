@@ -20,18 +20,6 @@ export function HiddenBadge() {
   );
 }
 
-export function flatPermissions(nodes) {
-  const result = [];
-  for (const node of nodes) {
-    if (!node.nodes || node.nodes.length === 0) {
-      result.push(node);
-    } else {
-      result.push(...flatPermissions(node.nodes));
-    }
-  }
-  return result;
-}
-
 export function buildAndFlattenMenus(menus) {
   const map = {};
   for (const m of menus) map[m.nodeId] = { ...m, nodes: [] };

@@ -7,7 +7,6 @@ import { CONTACT } from "./data/contact.js";
 import { SETTINGS } from "./data/settings.js";
 import {
   HiddenBadge,
-  flatPermissions,
   buildAndFlattenMenus,
   MultiSelect,
 } from "./lib/editShared.jsx";
@@ -83,10 +82,7 @@ export default function EditApp({ onExit }) {
   const [dirtyMenuDescs, setDirtyMenuDescs] = useState({});
 
   // helpTexts state (메뉴/권한 구조 탭의 상세 권한 설명 편집에서 사용)
-  const allLeaves = useMemo(
-    () => flatPermissions(MENUS_DATA.permissions),
-    [menusVersion],
-  );
+  const allLeaves = useMemo(() => MENUS_DATA.permissions, [menusVersion]);
   const [dirty, setDirty] = useState({
     permissions: {},
     menuOverrides: {},
@@ -170,7 +166,7 @@ export default function EditApp({ onExit }) {
   const [isDirtyMenuTree, setIsDirtyMenuTree] = useState(false);
   const markMenuTreeDirty = useCallback(() => setIsDirtyMenuTree(true), []);
   // 새로 추가되어 아직 menus.json에 없는 메뉴/권한의 이름 fallback 조회용(overlay 없을 때만 사용)
-  const draftLeaves = useMemo(() => flatPermissions(draftPerms), [draftPerms]);
+  const draftLeaves = draftPerms;
 
   // 좌측 리스트 변경 표시용 원본 스냅샷 — 편집 세션 시작 시점(또는 마지막 저장 시점) 기준
   const baselineMenusRef = useRef(structuredClone(MENUS_DATA.menus));
@@ -189,7 +185,7 @@ export default function EditApp({ onExit }) {
     [],
   );
   const baselineLeafMap = useMemo(
-    () => new Map(flatPermissions(baselinePermsRef.current).map((l) => [l.code, l])),
+    () => new Map(baselinePermsRef.current.map((l) => [l.code, l])),
     [],
   );
 
